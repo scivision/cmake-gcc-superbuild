@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20...4.0)
+cmake_minimum_required(VERSION 3.20...4.5)
 
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
   message(FATAL_ERROR "In-source builds are not allowed. Try 'cmake -B build'")
@@ -14,6 +14,8 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/cmake)
 # must be before options.cmake
 find_package(Autotools REQUIRED)
 message(STATUS "Autotools: ${AUTOCONF_VERSION}")
+
+find_package(FLEX REQUIRED)
 
 include(options.cmake)
 

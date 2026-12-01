@@ -35,11 +35,10 @@ Build prerequisites are:
 * Ubuntu: `apt install cmake make autoconf autoconf-archive libtool`
 * macOS: `brew install cmake autoconf autoconf-archive libtool`
 
-Automake is not required unless modifying GCC source code.
-
 If one wishes to install GCC prerequisites via a package manager, optionally do like:
 
 * macOS `brew install gmp mpfr libmpc isl`
+* Ubuntu `apt install libgmp-dev libmpfr-dev libmpc-dev libisl-dev`
 
 ## Options
 

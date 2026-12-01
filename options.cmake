@@ -1,9 +1,6 @@
 option(cpp "enable C++ in GCC" true)
 option(fortran "enable Fortran in GCC" true)
 
-option(zstd "enable ZSTD compression")
-# can cause build failure on macOS late in GCC build
-
 option(gcov "enable Gcov coverage tool" false)
 
 option(lto "enable LTO" false)
@@ -17,10 +14,13 @@ option(find_mpfr "find MPFR" ${find})
 option(isl "Use ISL Graphite optimization" true)
 option(find_isl "find ISL" ${find})
 
-if(APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL "arm64")
+if(APPLE)
   # FAIL: isl_test_cpp
   option(run_tests "run tests for numerical prereqs (GMP, ISL, MPC, MPFR)")
+  # ZSTD can cause build failure on macOS late in GCC build
+  option(zstd "enable ZSTD compression")
 else()
+  option(zstd "enable ZSTD compression" true)
   option(run_tests "run tests for numerical prereqs (GMP, ISL, MPC, MPFR)" true)
 endif()
 

@@ -6,6 +6,13 @@ Install
 [autoconf-archive](https://www.gnu.org/software/autoconf-archive/)
 package with the system package manager.
 
+---
+
+> MPFR-prefix/src/MPFR/missing: line 85: automake-1.17: command not found
+
+MPFR can't handle a too-new automake.
+If possible just install MPFR from the system package manager.
+
 ## macOS try disable Zstd to avoid
 
 ```
