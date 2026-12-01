@@ -27,7 +27,7 @@ endif()
 file(READ ${CMAKE_CURRENT_LIST_DIR}/libraries.json json)
 
 if(NOT version AND NOT gcc_url)
-# https://ftp.gnu.org/gnu/gcc/?C=M;O=D
+# https://ftp.gnu.org/gnu/gcc/?C=N;O=D
   string(JSON gcc_version GET ${json} "gcc")
 endif()
 
