@@ -5,11 +5,18 @@ and build
 [GCC](https://gcc.gnu.org/install/)
 and find/build prerequisites natively for C, C++, Fortran languages.
 Find or build GCC prerequisite libraries GMP, MPFR, and MPC from CMake.
+We use ExternalProject instead of FetchContent because non-CMake packages may post-process the binary files and so FetchContent isn't suitable as we need the install step for the prerequisitess before Python.
 
-An alternative to this CMake superbuild is our [script using Homebrew pinning](https://gist.github.com/scivision/7b580b82b2e37a4a885757ddfdf89e04).
+An alternative to this CMake superbuild is our
+[script using Homebrew pinning](https://gist.github.com/scivision/7b580b82b2e37a4a885757ddfdf89e04).
 
 [Platforms](https://gcc.gnu.org/gcc-16/criteria.html)
-working include **Linux (Intel / AMD CPU)** and **macOS**.
+working include:
+
+* Linux: (ARM or Intel/AMD CPU)
+* Windows Subsystem for Linux: (ARM or Intel/AMD CPU)
+* macOS: Intel or Apple Silicon CPU
+
 macOS currently requires GCC fork for Apple Silicon:
 
 ```sh
@@ -31,9 +38,9 @@ is enabled to help ensure a working, performant GCC.
 
 Build prerequisites are:
 
-* CentOS: `dnf install cmake make autoconf autoconf-archive libtool`
-* Ubuntu: `apt install cmake make autoconf autoconf-archive libtool`
-* macOS: `brew install cmake autoconf autoconf-archive libtool`
+* CentOS: `dnf install cmake make autoconf autoconf-archive libtool flex`
+* Ubuntu: `apt install cmake make autoconf autoconf-archive libtool flex`
+* macOS: `brew install cmake autoconf autoconf-archive libtool flex`
 
 If one wishes to install GCC prerequisites via a package manager, optionally do like:
 
@@ -82,7 +89,7 @@ By default, a recent release of GCC is built using source from the
 [GCC GitHub mirror](https://gcc.gnu.org/wiki/GitMirror).
 
 ```sh
-cmake -Dprefix=$HOME/gcc-devel -P build.cmake
+cmake --workflow default
 ```
 
 This script sets environment variables during the build phase to avoid missing .so messages when building GCC.
@@ -90,8 +97,8 @@ This script sets environment variables during the build phase to avoid missing .
 Specify a URL say from [GCC snapshots](https://gcc.gnu.org/pub/gcc/snapshots/?C=M;O=D) like:
 
 ```sh
- cmake -Dgcc_url=https://gcc.gnu.org/pub/gcc/snapshots/LATEST-15/gcc-15-20240526.tar.xz -P build.cmake
- ```
+cmake -Dgcc_url=https://gcc.gnu.org/pub/gcc/snapshots/LATEST-15/gcc-15-20240526.tar.xz -P build.cmake
+```
 
 ### Apple Silicon
 
@@ -99,7 +106,9 @@ macOS Apple Silicon may need the
 [GCC gcc-darwin-arm64 fork](https://github.com/iains/gcc-darwin-arm64/):
 
 ```sh
-cmake -Dgcc_url=https://github.com/iains/gcc-darwin-arm64/archive/refs/heads/master-wip-apple-si.zip -P build.cmake
+cmake -Dgcc_url=https://github.com/iains/gcc-darwin-arm64/archive/refs/heads/master-wip-apple-si.zip --preset default
+
+cmake --workflow default
 ```
 
 `--with-system-zlib` for macOS avoids incompatible Zlib GCC-vendored headers.

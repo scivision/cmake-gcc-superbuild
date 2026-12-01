@@ -1,0 +1,63 @@
+{
+  "version": 6,
+
+"configurePresets": [
+{
+  "name": "default",
+  "binaryDir": "build",
+  "installDir": "build/gcc-install",
+  "cacheVariables": {
+    "CMAKE_BUILD_TYPE": "Release"
+  }
+},
+{
+  "name": "nofind", "inherits": "default",
+  "cacheVariables": {
+    "find": false
+  }
+},
+{ "name": "wsl", "inherits": "default",
+  "binaryDir": "/tmp/build-gcc",
+  "installDir": "/tmp/build-gcc/gcc-install"
+}
+],
+"buildPresets": [
+  { "name": "default", "configurePreset": "default", "configuration": "Release"},
+  { "name": "nofind", "configurePreset": "nofind", "inherits": "default"},
+  { "name": "wsl", "configurePreset": "wsl", "inherits": "default"}
+],
+"testPresets": [
+{
+  "name": "default",
+  "configurePreset": "default",
+  "configuration": "Release",
+  "output": {
+    "outputOnFailure": true,
+    "verbosity": "verbose"
+  },
+  "execution": {
+    "interactiveDebugging": false,
+    "noTestsAction": "error",
+    "scheduleRandom": true,
+    "stopOnFailure": false,
+    "jobs": 4
+  }
+},
+{ "name": "nofind", "configurePreset": "nofind", "inherits": "default"},
+{ "name": "wsl", "configurePreset": "wsl", "inherits": "default"}
+],
+"workflowPresets": [
+  { "name": "default", "displayName": "build and test", "steps": [
+      { "type": "configure", "name": "default" },
+      { "type": "build", "name": "default" },
+      { "type": "test", "name": "default" } ] },
+  { "name": "nofind", "displayName": "build all libraries without trying to find", "steps": [
+    { "type": "configure", "name": "nofind" },
+    { "type": "build", "name": "nofind" },
+    { "type": "test", "name": "nofind" }  ] },
+  { "name": "wsl", "displayName": "build and test on WSL", "steps": [
+    { "type": "configure", "name": "wsl" },
+    { "type": "build", "name": "wsl" },
+    { "type": "test", "name": "wsl" }  ] }
+]
+}
