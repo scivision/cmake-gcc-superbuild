@@ -102,6 +102,94 @@ endif()
 
 include(cmake/gcc.cmake)
 
+# --- testing
+
+set(gcc_exe ${CMAKE_INSTALL_PREFIX}/bin/gcc)
+set(gpp_exe ${CMAKE_INSTALL_PREFIX}/bin/g++)
+set(gfortran_exe ${CMAKE_INSTALL_PREFIX}/bin/gfortran)
+
+enable_testing()
+
+add_test(NAME GCCversion COMMAND ${gcc_exe} --version)
+set_tests_properties(GCCversion PROPERTIES PASS_REGULAR_EXPRESSION "gcc.*${gcc_version}")
+
+file(GENERATE OUTPUT test_gcc_compile.c CONTENT
+[=[
+#include <stdio.h>
+int main(void) {
+  printf("%s\n", __VERSION__);
+  return 0; }
+]=])
+
+add_test(NAME GCCcompile COMMAND ${gcc_exe} -o test_gcc_compile test_gcc_compile.c)
+set_tests_properties(GCCcompile PROPERTIES
+FIXTURES_SETUP GCC
+)
+
+add_test(NAME GCCRun COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_gcc_compile)
+set_tests_properties(GCCRun PROPERTIES
+FIXTURES_REQUIRED GCC
+PASS_REGULAR_EXPRESSION "${gcc_version}"
+)
+
+add_test(NAME GppVersion COMMAND ${gpp_exe} --version)
+set_tests_properties(GppVersion PROPERTIES
+PASS_REGULAR_EXPRESSION "g\\+\\+.*${gcc_version}"
+DISABLED $<NOT:$<BOOL:${cpp}>>
+)
+
+file(GENERATE OUTPUT test_gpp_version.cpp CONTENT
+[=[
+#include <iostream>
+int main() {
+std::cout << __VERSION__ << "\n";
+return 0; }
+]=])
+
+add_test(NAME GppCompile COMMAND ${gpp_exe} -o test_gpp_version test_gpp_version.cpp)
+set_tests_properties(GppCompile PROPERTIES
+FIXTURES_SETUP Gpp
+DISABLED $<NOT:$<BOOL:${cpp}>>
+)
+
+add_test(NAME GppRun COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_gpp_version)
+set_tests_properties(GppRun PROPERTIES
+FIXTURES_REQUIRED Gpp
+DISABLED $<NOT:$<BOOL:${cpp}>>
+PASS_REGULAR_EXPRESSION "${gcc_version}"
+)
+
+add_test(NAME GFortranVersion COMMAND ${gfortran_exe} --version)
+set_tests_properties(GFortranVersion PROPERTIES
+PASS_REGULAR_EXPRESSION "GNU Fortran.*${gcc_version}"
+DISABLED $<NOT:$<BOOL:${fortran}>>
+)
+
+file(GENERATE OUTPUT test_fortran_compile.f90 CONTENT "program test
+use, intrinsic :: iso_fortran_env
+print '(a)', compiler_version()
+print '(a)', compiler_options()
+end program")
+
+add_test(NAME GfortranCompile COMMAND ${gfortran_exe} -o test_fortran_compile test_fortran_compile.f90)
+set_tests_properties(GfortranCompile PROPERTIES
+FIXTURES_SETUP Gfortran
+DISABLED $<NOT:$<BOOL:${fortran}>>
+)
+
+add_test(NAME GfortranRun COMMAND ${CMAKE_CURRENT_BINARY_DIR}/test_fortran_compile)
+set_tests_properties(GfortranRun PROPERTIES
+FIXTURES_REQUIRED Gfortran
+DISABLED $<NOT:$<BOOL:${fortran}>>
+PASS_REGULAR_EXPRESSION "GCC.*${gcc_version}"
+)
+
+add_test(NAME zstd COMMAND ${gcc_exe} -v)
+set_tests_properties(zstd PROPERTIES
+PASS_REGULAR_EXPRESSION "Supported LTO compression algorithms:.*zstd"
+DISABLED $<NOT:$<BOOL:${zstd}>>
+)
+
 file(GENERATE OUTPUT .gitignore CONTENT "*")
 
 message(STATUS "Using ${Ncpu} parallel jobs")
