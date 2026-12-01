@@ -94,10 +94,13 @@ cmake --workflow default
 
 This script sets environment variables during the build phase to avoid missing .so messages when building GCC.
 
-Specify a URL say from [GCC snapshots](https://gcc.gnu.org/pub/gcc/snapshots/?C=M;O=D) like:
+Specify a URL like
+[GCC snapshots](https://gcc.gnu.org/pub/gcc/snapshots/?C=M;O=D):
 
 ```sh
-cmake -Dgcc_url=https://gcc.gnu.org/pub/gcc/snapshots/LATEST-15/gcc-15-20240526.tar.xz -P build.cmake
+cmake -Dgcc_url=https://gcc.gnu.org/pub/gcc/snapshots/LATEST-17/gcc-17-20261129.tar.xz --preset default
+
+cmake --workflow default
 ```
 
 ### Apple Silicon

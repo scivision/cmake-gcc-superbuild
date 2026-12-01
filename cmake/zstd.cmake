@@ -1,3 +1,15 @@
+if(find_zstd)
+  find_path(ZSTD_INCLUDE_DIR zstd.h)
+  if(ZSTD_INCLUDE_DIR)
+    cmake_path(GET ZSTD_INCLUDE_DIR PARENT_PATH ZSTD_ROOT)
+    add_custom_target(ZSTD)
+  endif()
+endif()
+
+if(ZSTD_ROOT)
+  return()
+endif()
+
 set(zstd_cmake_args
 -DCMAKE_INSTALL_PREFIX:PATH=${CMAKE_INSTALL_PREFIX}
 -DBUILD_SHARED_LIBS:BOOL=${BUILD_SHARED_LIBS}

@@ -10,6 +10,7 @@ option(find "Find dependencies (GMP, ISL, MPC, MPFR)" true)
 option(find_gmp "find GMP" ${find})
 option(find_mpc "find MPC" ${find})
 option(find_mpfr "find MPFR" ${find})
+option(find_zstd "find ZSTD" ${find})
 
 option(isl "Use ISL Graphite optimization" true)
 option(find_isl "find ISL" ${find})
